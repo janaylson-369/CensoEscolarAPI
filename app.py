@@ -4,15 +4,13 @@ from helpers.file.json import read,write
 from pathlib import Path
 from helpers.application import app
 from http import HTTPStatus
-from controllers.instituicaoDeEnsinoControll import instituicao_ensino_bp
-from controllers.indexController import index_bp
+from helpers.api import api
 
 BASE_DIR = Path(__file__).resolve().parent
 arquivoUsuarios = BASE_DIR / "usuarios.json"
 
-app.register_blueprint(instituicao_ensino_bp)
-app.register_blueprint(index_bp)
 
+api.init_app(app)
 
 
 

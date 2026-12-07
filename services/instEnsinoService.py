@@ -1,11 +1,13 @@
 import math
-from http import HTTPStatus
 from models.paginacao import PAGE_DEFAULT, PER_PAGE_DEFAULT
 from repositories.instituicaoEnsinoRepository import InstituicaoEnsinoRepository
 
 class instEnsinoService():
     def __init__(self):
         self.instituicaoEnsinoRepository = InstituicaoEnsinoRepository()
+    
+    def get_cursos_by_instituicao(self, id):
+        return self.instituicaoEnsinoRepository.getCursosByInstituicao(id)
     
     def get_all(self, page=PAGE_DEFAULT, per_page=PER_PAGE_DEFAULT):
         offset = (page - 1) * per_page
@@ -31,7 +33,7 @@ class instEnsinoService():
     def update_instituicao(self, id, dados_validados):
         instituicao = self.instituicaoEnsinoRepository.getInstituicao(id)
         if instituicao is None:
-            return {"erro": "não encontrei nada bixo"}, HTTPStatus.NOT_FOUND
+            return None
         
         instituicao.no_entidade = dados_validados.get("no_entidade", instituicao.no_entidade)
         instituicao.co_entidade = dados_validados.get("co_entidade", instituicao.co_entidade)

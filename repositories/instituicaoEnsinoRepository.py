@@ -1,9 +1,9 @@
-from sqlite3 import OperationalError
 
 from psycopg2 import DatabaseError
 from helpers.logger import logger
 from helpers.database import get_connexao
 from models.instituicaoensino import InstituicaoEnsino
+from models.cursos import CursoTecnico
 
 def row_to_instituicao(row):
         return InstituicaoEnsino(
@@ -27,7 +27,44 @@ def row_to_instituicao(row):
             created=row[17]
         )
 
+def row_to_curso_tecnico(row):
+    return CursoTecnico(
+        id=row[0],
+        co_entidade=row[1],
+        id_area_curso_profissional=row[2],
+        no_area_curso_profissional=row[3],
+        co_curso_educ_profissional=row[4],
+        no_curso_educ_profissional=row[5],
+        ativo=row[6],
+        created=row[7],
+    )
+
 class InstituicaoEnsinoRepository():
+    
+    def getCursosByInstituicao(self, id):
+        connection = get_connexao()
+        try:
+            logger.info(f"buscando cursos da instituição ID: {id}")
+            cursor = connection.cursor()
+            cursor.execute("""
+                SELECT c.id, c.co_entidade,
+                    c.id_area_curso_profissional, c.no_area_curso_profissional,
+                    c.co_curso_educ_profissional, c.no_curso_educ_profissional,
+                    c.ativo, c.created
+                FROM tb_curso_tecnico c
+                INNER JOIN tb_instituicao_ensino i ON c.co_entidade = i.co_entidade
+                WHERE i.id = %s AND i.ativo = True AND c.ativo = True
+                ORDER BY c.id
+            """, (id,))
+            rows = cursor.fetchall()
+
+            cursos = [row_to_curso_tecnico(row) for row in rows]
+        except DatabaseError:
+            logger.error("Erro no processamento dos dados dos cursos no Banco de Dados")
+            connection.rollback()
+            raise
+
+        return cursos
     
     def getInstituicao(self, id):
         conn = get_connexao()
