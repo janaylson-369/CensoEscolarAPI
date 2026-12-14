@@ -1,4 +1,6 @@
 from flask import g
+from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy.orm import DeclarativeBase
 from helpers.application import app
 from helpers.enviroment import enviroment
 import psycopg2
@@ -12,6 +14,18 @@ DB_CONFIGURACAO = {
     "password": enviroment.get("DB_PASSWORD")
 }
 
+app.config["SQLALCHEMY_DATABASE_URI"] = ("postgresql+psycopg2://{user}:{password}@{host}:{port}/{database}".format(**DB_CONFIGURACAO))
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+db = SQLAlchemy(model_class=Base)
+db.init_app(app)
+
+
 def get_connexao():
     conn = getattr(g, '_database', None)
     if conn is None:
@@ -23,4 +37,3 @@ def close_db(exception):
     conn = getattr(g, '_database', None)
     if conn is not None:
         conn.close()
-

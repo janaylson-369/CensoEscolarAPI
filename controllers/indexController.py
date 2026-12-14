@@ -1,17 +1,12 @@
 
-from flask import Blueprint
 from http import HTTPStatus
+from flask_restful import Resource
+
+class IndexResource(Resource):
+    def get(self):
+        return {"versao": "0.0.1"}, HTTPStatus.OK
 
 
-index_bp = Blueprint(
-    'index', __name__)
-
-
-@index_bp.route("/")
-def index():
-    return {"versao": "0.0.1"}, HTTPStatus.OK
-
-
-@index_bp.route("/health")
-def health():
-    return {"health": "ok"}, HTTPStatus.OK
+class HealthResource(Resource):
+    def get(self):
+        return {"health": "ok"}, HTTPStatus.OK

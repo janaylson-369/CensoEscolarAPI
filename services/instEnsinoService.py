@@ -1,5 +1,4 @@
 import math
-from http import HTTPStatus
 from models.paginacao import PAGE_DEFAULT, PER_PAGE_DEFAULT
 from repositories.instituicaoEnsinoRepository import InstituicaoEnsinoRepository
 
@@ -28,16 +27,11 @@ class instEnsinoService():
         return self.instituicaoEnsinoRepository.insertInstituicao(dados)
     
     
-    def update_instituicao(self, id, dados_validados):
-        instituicao = self.instituicaoEnsinoRepository.getInstituicao(id)
-        if instituicao is None:
-            return {"erro": "não encontrei nada bixo"}, HTTPStatus.NOT_FOUND
-        
-        instituicao.no_entidade = dados_validados.get("no_entidade", instituicao.no_entidade)
-        instituicao.co_entidade = dados_validados.get("co_entidade", instituicao.co_entidade)
-        instituicao.qt_mat_bas = dados_validados.get("qt_mat_bas", instituicao.qt_mat_bas)
-        
-        return self.instituicaoEnsinoRepository.updateInstituicao(instituicao)
+    def update_instituicao(self, id, dados):
+        return self.instituicaoEnsinoRepository.atualizarInstituicao(id, dados)
 
+    def get_indicadores_by_uf(self, co_uf):
+        return self.instituicaoEnsinoRepository.getIndicadoresByUf(co_uf)
+    
     def delete_instituicao(self, id):
         return self.instituicaoEnsinoRepository.deleteInstituicao(id)
