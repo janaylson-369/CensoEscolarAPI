@@ -1,6 +1,6 @@
 # CensoEscolarData
 
-🔗 **Link para o script na branch Postgres:** [extrair_dados_csv.py](https://github.com/janaylson-369/CensoEscolarData/blob/c1b12f5fba422ffc8c44f3b771eb5312f196db77/extrair_dados_csv.py)
+🔗 **Link para o script na branch sqlalchemy:** [extrair_dados_csv.py](https://github.com/janaylson-369/CensoEscolarData/tree/sqlalchemy)
 
 ---
 
