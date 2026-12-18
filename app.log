@@ -124,3 +124,6 @@
 2026-12-14 10:50:15,335 - INFO - iniciando a criação do curso técnico
 2026-12-14 10:50:27,646 - INFO - iniciando atualização do curso ID: 2
 2026-12-14 10:50:27,655 - INFO - finalizando atualização do curso com ID: 2
+2026-12-14 14:15:28,035 - INFO - listando os indicadores de infraestrutura para a UF: 25
+2026-12-14 14:15:28,035 - INFO - buscando indicadores de infraestrutura da UF: 25
+2026-12-14 14:15:28,149 - INFO - finalizando a listagem dos indicadores da UF: 25

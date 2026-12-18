@@ -20,7 +20,7 @@ class CursoTecnicoRepository():
             logger.info(f"buscando cursos da instituição ID: {id}")
             stmt = (
                 select(CursoTecnico)
-                .join(InstituicaoEnsino, CursoTecnico.co_entidade == InstituicaoEnsino.co_entidade)
+                .join(InstituicaoEnsino)
                 .where(InstituicaoEnsino.id == id)
                 .where(InstituicaoEnsino.deleted_at.is_(None))
                 .where(CursoTecnico.deleted_at.is_(None))

@@ -2,8 +2,9 @@ from datetime import datetime
 from typing import Optional
 from marshmallow import Schema, fields, validate
 from sqlalchemy import Integer, String, DateTime, ForeignKey, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from helpers.database import db
+from models.municipio import Municipio
 
 
 class InstituicaoEnsino(db.Model):
@@ -40,6 +41,8 @@ class InstituicaoEnsino(db.Model):
     deleted_at: Mapped[Optional[datetime]] = mapped_column(
         "deleted_at", DateTime, nullable=True)
 
+    municipio: Mapped["Municipio"] = relationship()
+    
     def __init__(
         self,
         no_entidade,

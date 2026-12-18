@@ -3,8 +3,10 @@ from sqlalchemy.exc import SQLAlchemyError
 from helpers.logger import logger
 from helpers.database import db
 from models.instituicaoensino import InstituicaoEnsino
-from models.uf import UF
 from models.municipio import Municipio
+from models.uf import UF
+
+
 
 CAMPOS_EDITAVEIS = (
     "no_entidade",
@@ -122,13 +124,12 @@ class InstituicaoEnsinoRepository():
                     func.coalesce(func.sum(InstituicaoEnsino.is_agua_potavel), 0),
                     func.coalesce(func.sum(InstituicaoEnsino.is_esgoto), 0),
                 )
-                .where(InstituicaoEnsino.co_uf == co_uf)
-                .where(InstituicaoEnsino.deleted_at.is_(None))
-            )
+                .join(Municipio)
+                .join(UF)
+                .where(UF.co_uf == co_uf)
+                .where(InstituicaoEnsino.deleted_at.is_(None)))
+            
             (total,internet,biblioteca,lab_informatica,quadra_esportes,acessibilidade,agua_potavel,esgoto,) = db.session.execute(stmt).one()
-
-            if total == 0:
-                return None
 
             return {"qt_instituicao_ensino": int(total),"qt_internet": int(internet),"qt_biblioteca": int(biblioteca),
                 "qt_lab_informatica": int(lab_informatica),"qt_quadra_esportes": int(quadra_esportes),

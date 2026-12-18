@@ -25,7 +25,8 @@ class MunicipioRepository():
                     func.count(InstituicaoEnsino.id).label("qt_instituicao_ensino"),
                     func.coalesce(func.sum(InstituicaoEnsino.qt_matricula), 0).label("qt_matricula"),
                 )
-                .where(InstituicaoEnsino.co_municipio == id)
+                .join(Municipio)
+                .where(Municipio.co_municipio == id)
                 .where(InstituicaoEnsino.deleted_at.is_(None))
             )
             row = db.session.execute(stmt_resumo).one()

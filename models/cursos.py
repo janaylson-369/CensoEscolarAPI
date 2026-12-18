@@ -2,12 +2,14 @@ from datetime import datetime
 from typing import Optional
 from marshmallow import Schema, fields, validate
 from sqlalchemy import Integer, String, Boolean, DateTime, ForeignKey, func, text
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from helpers.database import db
+from models.instituicaoensino import InstituicaoEnsino
 
 
 class CursoTecnico(db.Model):
     __tablename__ = "tb_curso_tecnico"
+    
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     co_entidade: Mapped[int] = mapped_column(Integer, ForeignKey("tb_instituicao_ensino.co_entidade"), nullable=False)
@@ -17,6 +19,8 @@ class CursoTecnico(db.Model):
     no_curso_educ_profissional: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     deleted_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     created: Mapped[datetime] = mapped_column(DateTime, server_default=func.current_timestamp())
+    
+    instituicao: Mapped["InstituicaoEnsino"] = relationship()
 
     def __init__(
         self,
